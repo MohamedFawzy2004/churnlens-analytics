@@ -198,11 +198,15 @@ function segments(){
  table(['Group','Departures','Churn rate','95% Wilson CI'],[a,b].map((r,i)=>[labels[i?state.b:state.a],r.churned+' / '+n(r.customers),pct(ratio(r)),interval(r.lo,r.hi)]),'Selected groups')+
  notice(`Observed difference <b>${pp(ratio(b)-ratio(a))}</b>. ${Math.min(a.customers,b.customers)<30?'Small sample. Interpret the wide interval with care.':'This comparison does not establish a causal effect.'}`));
 }
+const matrixCells=[['tn','True negatives','Correctly predicted to stay'],['fp','False positives','Flagged but stayed'],['fn','False negatives','Left despite a low score'],['tp','True positives','Flagged and left']];
+function matrixDetail(){
+ const desc=matrixCells.find(r=>r[0]===state.cell),e=P.errors_by_complaint[state.cell.toUpperCase()];
+ return `<b>${desc[2]}.</b> ${e['No complaint']} without a recorded complaint and ${e.Complaint} with one.`;
+}
 function model(){
  const metrics=summary([['accuracy','Accuracy',S.test_rows],['precision','Precision',P.confusion.tp+P.confusion.fp],['recall','Recall',S.test_churners],['f1','F1 score',null]].map(([k,title,total],i)=>
  kpi(['target','pie','bars','layers'][i],title,pct(M[k]),total?`n = ${total} · CI ${interval(...M[k+'_ci95'])}`:'Precision and recall combined',i===2?'orange':'blue')));
- const cells=[['tn','True negatives','Correctly predicted to stay'],['fp','False positives','Flagged but stayed'],['fn','False negatives','Left despite a low score'],['tp','True positives','Flagged and left']];
- const desc=cells.find(r=>r[0]===state.cell),e=P.errors_by_complaint[state.cell.toUpperCase()];
+ const cells=matrixCells;
  register('conf','Confusion matrix','Test n = '+S.test_rows+' · threshold '+P.model.threshold.toFixed(2),
   ['Outcome','Count','No recorded complaint','Recorded complaint'],cells.map(([k,t])=>{
    const counts=P.errors_by_complaint[k.toUpperCase()];
@@ -211,7 +215,7 @@ function model(){
  const cm=`<div class="matrix"><span>Actual ↓</span><span>Predicted stay</span><span>Predicted leave</span>${cells.map(([k,t],j)=>
  (j%2===0?`<span>${j?'Left':'Stayed'}</span>`:'')+
  `<button data-act="cell/${k}" aria-pressed="${state.cell===k}" class="${j===0||j===3?'blue':'orange'}"><strong>${P.confusion[k]}</strong>${t}</button>`).join('')}</div>
- <p aria-live="polite"><b>${desc[2]}.</b> ${e['No complaint']} without a recorded complaint and ${e.Complaint} with one.</p>`;
+ <p id="matrixDetail" aria-live="polite" aria-atomic="true">${matrixDetail()}</p>`;
  const terms=P.model.terms;
  register('terms','Logistic coefficients','Training fit · log odds',['Feature','Term','Coefficient'],terms.map(t=>[t.label,t.kind,t.value.toFixed(4)]),terms.map(t=>[t.label,t.value,'blue']));
  const details=`<h3>${P.confusion.fn} of ${S.test_churners} departures missed</h3>
@@ -427,7 +431,12 @@ async function run(value,trigger){
   }else go('simulator');
   break;
  case 'heat':state.a=Number(k)%4;state.b=state.a+4;render();break;
- case 'cell':state.cell=k;render();break;
+ case 'cell':
+  // Keep both the activated button and live region mounted during updates.
+  state.cell=k;
+  document.querySelectorAll('.matrix button').forEach(b=>b.setAttribute('aria-pressed',String(b===trigger)));
+  $('matrixDetail').innerHTML=matrixDetail();
+  break;
  case 'reset':Object.assign(state,state.id==='compare'?{low:1,high:2}:{a:0,b:4});saveScenarioRoute();render();break;
  case 'search':modal('Search ChurnLens','<input id="query" type="search" aria-label="Find a view or metric" placeholder="Search views, metrics and actions"><div id="commands"></div>');palette();break;
  case 'help':help();break;
@@ -462,6 +471,13 @@ async function run(value,trigger){
  }
 }
 document.addEventListener('click',e=>{
+ if(e.target.closest('.skip')){
+  // The hash router owns the URL. Skipping navigation must preserve the current scenario.
+  e.preventDefault();
+  $('main').focus({preventScroll:true});
+  window.scrollTo(0,0);
+  return;
+ }
  const action=e.target.closest('[data-act]');
  if(action){e.preventDefault();run(action.dataset.act,action)}
  if(e.target===$('veil')){drawer(false);document.querySelector('[data-act="nav"]').focus()}

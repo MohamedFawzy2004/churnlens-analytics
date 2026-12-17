@@ -344,6 +344,15 @@ dialog textarea{min-height:140px}
 .pilot a:hover{text-decoration:underline}
 #card-capacity tr:has([aria-current]){background:var(--accentbg)}
 @media(max-width:820px){.pilot{align-items:flex-start;flex-direction:column}.pilot a{margin-left:35px}}
+@media(forced-colors:active){
+ /* Preserve plotted fills and matching swatches only. Text uses the system palette. */
+ .column,.stack i,.legend i,.progress i i{forced-color-adjust:none}
+ .column,.stack,.progress>i{outline:1px solid CanvasText}
+ .tabs input:checked+span,nav a[aria-current],.matrix button[aria-pressed=true],#card-capacity [aria-current]{
+  text-decoration:underline 2px;text-underline-offset:3px
+ }
+ .matrix button[aria-pressed=true],.heat button:has(i){border:2px solid Highlight}
+}
 @media(min-width:1091px) and (max-height:800px){
  main{padding-top:17px}
  .title{margin-bottom:14px}

@@ -171,8 +171,15 @@ async function main() {
     await check('document.querySelector("[name=a]").value==="3"');
     await action("reset");
     await route("model");
+    await js('document.querySelector(".skip").focus()');
+    await key("Enter");
+    await check('location.hash==="#model" && document.activeElement===main');
+    await js('window.matrixStatus=document.querySelector("#card-conf [aria-live]");true');
     for(const cell of ["tn","tp","fn","fp"]){
-      await action("cell/"+cell);
+      await js('document.querySelector(\'[data-act="cell/'+cell+'"]\').focus()');
+      await key("Enter");
+      await check('matrixStatus.isConnected && document.activeElement.dataset.act==="cell/'+cell+'"');
+      await check('document.querySelectorAll(".matrix [aria-pressed=true]").length===1');
       const counts = data.errors_by_complaint[cell.toUpperCase()];
       const detail = await js('document.querySelector("#card-conf [aria-live]").innerText');
       if(!detail.includes(counts["No complaint"]+" without a recorded complaint and "+counts.Complaint+" with one"))
@@ -305,6 +312,10 @@ async function main() {
       console.log(w,h,"both themes passed");
     }
     await size(1366,768);
+    await send("Emulation.setEmulatedMedia",{features:[{name:"forced-colors",value:"active"}]});
+    await route("patterns");
+    await check('matchMedia("(forced-colors: active)").matches && getComputedStyle(document.querySelector(".column")).backgroundColor!==getComputedStyle(document.querySelector("#main .card")).backgroundColor');
+    await check('getComputedStyle(document.querySelector(".tabs input:checked+span")).textDecorationLine.includes("underline")');
     await send("Emulation.setEmulatedMedia",{media:"print"});
     await check("paper.offsetHeight>0 && !main.offsetHeight");
     await check('paper.innerText.includes("295 of 495") && paper.querySelectorAll("tbody tr").length===3 && paper.scrollWidth<=paper.clientWidth');

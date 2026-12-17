@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Explore complaint coverage and compare review budgets with a held-out telecom churn model.">
+<title>ChurnLens · Retention overview</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<noscript>ChurnLens needs JavaScript to explore the results. Of 495 customers who left, 295 had no recorded complaint in months 1–9. The full dataset contains 3,150 customers.</noscript>
+<a class="skip" href="#main">Skip to results</a>
+<div id="shell">
+  <button id="veil" aria-label="Close navigation" tabindex="-1" hidden></button>
+  <aside id="side" aria-label="Workspace">
+    <a class="brand" href="#overview" aria-label="ChurnLens home">
+      <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+        <path d="M32 13A15 15 0 1 0 32 23" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M24 11A9 9 0 1 0 24 25" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 18h14" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+      </svg><span>ChurnLens</span>
+    </a>
+    <nav id="navigation" aria-label="Dashboard"></nav>
+    <div class="sidefoot" id="source"></div>
+  </aside>
+  <div id="workspace">
+    <header id="top"></header>
+    <main id="main" tabindex="-1"></main>
+    <div id="presenter"></div>
+  </div>
+</div>
+<dialog id="popup" aria-labelledby="dialogTitle"></dialog>
+<div role="status" id="toast"></div>
+<p id="loadError" role="alert" hidden>Unable to load the verified results. Rebuild the dashboard from the analysis outputs.</p>
+<section id="paper"></section>
+<script type="application/json" id="payload">__DATA__</script>
+<script>/*__JS__*/</script>
+</body>
+</html>

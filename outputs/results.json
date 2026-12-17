@@ -1,0 +1,403 @@
+{
+  "stage1": {
+    "rows": 3150,
+    "columns": 14,
+    "churn_cases": 495,
+    "non_churn_cases": 2655,
+    "prevalence": 0.1571
+  },
+  "stage2": {
+    "null_cells": 0,
+    "blank_cells": 0,
+    "unparseable_cells": 0,
+    "exact_repeats_beyond_first": 300,
+    "rows_in_repeated_profiles": 465,
+    "repeated_profiles": 165,
+    "charge_code_10_rows": 7,
+    "zero_call_rows": 154,
+    "distinct_gt_calls_rows": 120,
+    "failures_gt_calls_rows": 3,
+    "features": [
+      "call_failure",
+      "subscription_length",
+      "seconds_of_use",
+      "frequency_of_use",
+      "frequency_of_sms",
+      "distinct_called_numbers",
+      "complains",
+      "tariff_plan",
+      "charge_amount"
+    ],
+    "sensitivity": {
+      "all_rows": {
+        "0": {
+          "customers": 2909,
+          "churned": 295
+        },
+        "1": {
+          "customers": 241,
+          "churned": 200
+        }
+      },
+      "one_copy_per_row": {
+        "0": {
+          "customers": 2620,
+          "churned": 256
+        },
+        "1": {
+          "customers": 230,
+          "churned": 190
+        }
+      }
+    }
+  },
+  "stage3": {
+    "q1": {
+      "No complaint": {
+        "customers": 2909,
+        "churned": 295,
+        "ci95_low": 0.09096,
+        "ci95_high": 0.11291
+      },
+      "Complaint": {
+        "customers": 241,
+        "churned": 200,
+        "ci95_low": 0.777351,
+        "ci95_high": 0.872048
+      }
+    },
+    "q1_one_copy_per_row": {
+      "No complaint": {
+        "customers": 2620,
+        "churned": 256,
+        "ci95_low": 0.086923,
+        "ci95_high": 0.109675
+      },
+      "Complaint": {
+        "customers": 230,
+        "churned": 190,
+        "ci95_low": 0.771855,
+        "ci95_high": 0.869606
+      }
+    },
+    "q2_no_complaint_call_bands": {
+      "0": {
+        "customers": 138,
+        "churned": 65,
+        "ci95_low": 0.38965,
+        "ci95_high": 0.553949
+      },
+      "1\u201320": {
+        "customers": 420,
+        "churned": 114,
+        "ci95_low": 0.231114,
+        "ci95_high": 0.315887
+      },
+      "21\u201350": {
+        "customers": 785,
+        "churned": 84,
+        "ci95_low": 0.087264,
+        "ci95_high": 0.130576
+      },
+      "51\u2013100": {
+        "customers": 876,
+        "churned": 32,
+        "ci95_low": 0.025993,
+        "ci95_high": 0.051113
+      },
+      "101+": {
+        "customers": 690,
+        "churned": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.005537
+      }
+    },
+    "q3_by_tariff": {
+      "Contractual": {
+        "customers": 245,
+        "churned": 6,
+        "ci95_low": 0.011271,
+        "ci95_high": 0.05239
+      },
+      "Pay as you go": {
+        "customers": 2905,
+        "churned": 489,
+        "ci95_low": 0.155164,
+        "ci95_high": 0.182373
+      }
+    },
+    "q3_by_tenure": {
+      "0\u201312": {
+        "customers": 140,
+        "churned": 54,
+        "ci95_low": 0.309161,
+        "ci95_high": 0.468372
+      },
+      "13\u201324": {
+        "customers": 361,
+        "churned": 10,
+        "ci95_low": 0.015115,
+        "ci95_high": 0.050233
+      },
+      "25\u201336": {
+        "customers": 1448,
+        "churned": 273,
+        "ci95_low": 0.169224,
+        "ci95_high": 0.209497
+      },
+      "37+": {
+        "customers": 1201,
+        "churned": 158,
+        "ci95_low": 0.11361,
+        "ci95_high": 0.151854
+      }
+    },
+    "q3_tariff_x_tenure": {
+      "Contractual | 0\u201312": {
+        "customers": 7,
+        "churned": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.35433
+      },
+      "Contractual | 13\u201324": {
+        "customers": 77,
+        "churned": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.047518
+      },
+      "Contractual | 25\u201336": {
+        "customers": 122,
+        "churned": 6,
+        "ci95_low": 0.022732,
+        "ci95_high": 0.103152
+      },
+      "Contractual | 37+": {
+        "customers": 39,
+        "churned": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.089667
+      },
+      "Pay as you go | 0\u201312": {
+        "customers": 133,
+        "churned": 54,
+        "ci95_low": 0.32633,
+        "ci95_high": 0.490976
+      },
+      "Pay as you go | 13\u201324": {
+        "customers": 284,
+        "churned": 10,
+        "ci95_low": 0.019237,
+        "ci95_high": 0.063592
+      },
+      "Pay as you go | 25\u201336": {
+        "customers": 1326,
+        "churned": 267,
+        "ci95_low": 0.18065,
+        "ci95_high": 0.22379
+      },
+      "Pay as you go | 37+": {
+        "customers": 1162,
+        "churned": 158,
+        "ci95_low": 0.11746,
+        "ci95_high": 0.156884
+      }
+    },
+    "ci_method": "Wilson score interval, 95%",
+    "figures": [
+      "outputs/figures/chart1_churn_rate_by_complaint.png",
+      "outputs/figures/chart2_share_of_churn_by_complaint.png",
+      "outputs/figures/chart3_no_complaint_churn_by_calls.png",
+      "outputs/figures/chart4_churn_by_tariff_and_tenure.png"
+    ]
+  },
+  "stage4": {
+    "model": "LogisticRegression (scikit-learn defaults: alpha=1.0 / L2, lbfgs), max_iter=1000",
+    "features": [
+      "call_failure",
+      "subscription_length",
+      "seconds_of_use",
+      "frequency_of_use",
+      "frequency_of_sms",
+      "distinct_called_numbers",
+      "complains",
+      "tariff_plan",
+      "charge_amount"
+    ],
+    "threshold": 0.5,
+    "split": {
+      "method": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42), first fold",
+      "train_rows": 2521,
+      "test_rows": 629,
+      "train_churners": 397,
+      "test_churners": 98,
+      "profile_groups": 2785,
+      "groups_with_more_than_one_row": 168,
+      "mixed_label_groups": 18,
+      "mixed_label_rows": 116,
+      "group_overlap": false,
+      "row_overlap": false
+    },
+    "majority_class": 0,
+    "baseline_accuracy": 0.844197,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "tn": 525,
+      "fp": 6,
+      "fn": 54,
+      "tp": 44
+    },
+    "metrics": {
+      "accuracy": 0.90461,
+      "precision": 0.88,
+      "recall": 0.44898,
+      "f1": 0.594595,
+      "average_precision": 0.741736,
+      "accuracy_ci95": [
+        0.879136,
+        0.925172
+      ],
+      "precision_ci95": [
+        0.761952,
+        0.943824
+      ],
+      "recall_ci95": [
+        0.354284,
+        0.547525
+      ]
+    },
+    "errors_by_complaint": {
+      "TP": {
+        "Complaint": 40,
+        "No complaint": 4
+      },
+      "FN": {
+        "Complaint": 1,
+        "No complaint": 53
+      },
+      "FP": {
+        "Complaint": 4,
+        "No complaint": 2
+      },
+      "TN": {
+        "Complaint": 4,
+        "No complaint": 521
+      }
+    },
+    "coefficients": {
+      "complains": 3.795241,
+      "frequency_of_use": -2.068218,
+      "charge_amount: 0": 1.531747,
+      "frequency_of_sms": -1.235316,
+      "charge_amount: 1": 1.026385,
+      "charge_amount: 8": -0.991153,
+      "call_failure": 0.901414,
+      "charge_amount: 9": -0.83884,
+      "charge_amount: 2": 0.360371,
+      "distinct_called_numbers": -0.352505,
+      "charge_amount: 7": -0.26754,
+      "charge_amount: 5": -0.228804,
+      "charge_amount: 4": -0.198967,
+      "charge_amount: 6": -0.161776,
+      "charge_amount: 3": -0.133785,
+      "charge_amount: unknown": -0.132575,
+      "subscription_length": -0.108101,
+      "tariff_plan: contractual": -0.100535,
+      "seconds_of_use": 0.068662,
+      "tariff_plan: pay as you go": 0.065598
+    },
+    "intercept": -4.86407,
+    "capacity": {
+      "5%": {
+        "k_reviewed": 32,
+        "churners_found": 30,
+        "found_without_complaint": 0,
+        "churners_missed": 68,
+        "precision_at_k": 0.9375,
+        "precision_ci95_low": 0.798529,
+        "precision_ci95_high": 0.982689,
+        "recall_at_k": 0.306122,
+        "random_expected_hits": 4.985692,
+        "lift": 6.017219,
+        "non_complainers_reviewed": 0,
+        "churn_rate_in_non_complainers_reviewed": null,
+        "tie_crosses_cutoff": false
+      },
+      "10%": {
+        "k_reviewed": 63,
+        "churners_found": 50,
+        "found_without_complaint": 9,
+        "churners_missed": 48,
+        "precision_at_k": 0.793651,
+        "precision_ci95_low": 0.678302,
+        "precision_ci95_high": 0.875247,
+        "recall_at_k": 0.510204,
+        "random_expected_hits": 9.81558,
+        "lift": 5.093942,
+        "non_complainers_reviewed": 18,
+        "churn_rate_in_non_complainers_reviewed": 0.5,
+        "tie_crosses_cutoff": false
+      },
+      "20%": {
+        "k_reviewed": 126,
+        "churners_found": 71,
+        "found_without_complaint": 30,
+        "churners_missed": 27,
+        "precision_at_k": 0.563492,
+        "precision_ci95_low": 0.476287,
+        "precision_ci95_high": 0.646941,
+        "recall_at_k": 0.72449,
+        "random_expected_hits": 19.631161,
+        "lift": 3.616699,
+        "non_complainers_reviewed": 81,
+        "churn_rate_in_non_complainers_reviewed": 0.37037,
+        "tie_crosses_cutoff": false
+      }
+    },
+    "test_prevalence": 0.155803,
+    "test_complainers": 49,
+    "test_complainer_churners": 41,
+    "tied_score_rows": 108,
+    "equal_budget": {
+      "k": 49,
+      "complaints_only_hits": 41,
+      "model_hits": 43
+    },
+    "test_non_complainers": 580,
+    "test_non_complainer_churners": 57,
+    "figures": [
+      "model_confusion_matrix.png",
+      "model_capacity.png"
+    ]
+  },
+  "stage5": {
+    "answers": {
+      "Q1 Complaints vs share of churn": "Complainers churned at 83.0% (200/241, 95% CI 77.7%\u201387.2%) vs 10.1% for non-complainers (95% CI 9.1%\u201311.3%). Yet non-complainers are 59.6% of all churners (295/495): a complaints-only rule misses most churn.",
+      "Q2 Call activity without a complaint": "Churn falls from 47.1% at 0 calls (95% CI 39.0%\u201355.4%) to 0.0% at 101+ calls (95% CI 0.0%\u20130.6%). The two lowest bands hold 19.2% of non-complainers but 60.7% of their churners (179/295).",
+      "Q3 Tariff and subscription length": "Pay as you go 16.8% (95% CI 15.5%\u201318.2%) vs contractual 2.4% (95% CI 1.1%\u20135.2%). First-year (0\u201312 months) churn 38.6% (95% CI 30.9%\u201346.8%). Contractual cells are small (smallest: Contractual | 0\u201312, n = 7), so tariff \u00d7 tenure detail for contractual customers is not reliable.",
+      "Q4 10% review capacity": "Reviewing the top 63 of 629 test customers finds 50 of 98 churners (9 without a complaint) vs 9.8 expected from random review: precision@k 79.4% (95% CI 67.8%\u201387.5%), lift 5.09.",
+      "Model at threshold 0.50": "Accuracy 90.5% vs 84.4% for always predicting 'stays'; precision 88.0%, recall 44.9% (95% CI 35.4%\u201354.8%); 54 of 98 test churners missed."
+    },
+    "evidence": {
+      "Q1 Complaints vs share of churn": "Charts 1\u20132, \u00a73.2",
+      "Q2 Call activity without a complaint": "Chart 3, \u00a73.3",
+      "Q3 Tariff and subscription length": "Chart 4, \u00a73.4",
+      "Q4 10% review capacity": "Model capacity figure, \u00a74.7",
+      "Model at threshold 0.50": "Confusion matrix, \u00a74.4"
+    },
+    "decline_check": {
+      "precision_at_10pct_ci95_low": 0.678302,
+      "test_prevalence": 0.155803,
+      "ranking_clearly_beats_random": true,
+      "non_complainer_rate_on_list": 0.5,
+      "non_complainer_rate_ci95": [
+        0.29031,
+        0.70969
+      ],
+      "non_complainer_base_rate": 0.098276,
+      "added_value_clearly_above_base": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Local course material, personal details and working instructions
+/brief/
+/START_HERE.md
+/AGENTS.md
+/CLAUDE.md
+/CODEX_START.md
+/handoff-hashes.json
+/.codex/
+/Final Project.pdf
+/ChurnLens-Claude-Prompt.md
+/private/
+/submission/
+/dist/
+/.claude/
+/CLAUDE.local.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and generated local state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.coverage
+build/
+*.egg-info/
+*.joblib
+*.pkl
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Original starter kit and archive (kept locally, never tracked)
+/ChurnLens-CSE322/
+/ChurnLens-CSE322.zip

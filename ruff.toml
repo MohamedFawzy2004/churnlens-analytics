@@ -1,0 +1,11 @@
+# Lint settings for tools/, tests/ and the notebook.
+line-length = 120
+target-version = "py314"
+extend-include = ["*.ipynb"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[lint.per-file-ignores]
+# Notebook cells import where they are first needed and end with bare display expressions.
+"*.ipynb" = ["E402", "B018"]

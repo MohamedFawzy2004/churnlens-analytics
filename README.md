@@ -1,4 +1,8 @@
-# ChurnLens | Who falls outside the complaint queue?
+# ChurnLens | Telecom churn analytics
+
+**Python · Jupyter · Logistic regression · Interactive offline dashboard**
+
+[Notebook](ChurnLens.ipynb) · [Dashboard](demo/index.html) · [Run guide](RUN_GUIDE.md) · [Methodology](#method)
 
 **295 of 495 departures had no recorded complaint in months 1–9.** ChurnLens uses a Python notebook, a logistic regression model and an offline dashboard to show how review capacity changes which departures a retention team can identify.
 
